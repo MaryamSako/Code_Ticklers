@@ -82,7 +82,8 @@ public class FileComparatorSystem {
 
     /**
      * Preprocesses a file by lowercasing each line and removing all whitespace.
-     * Blank lines are dropped. The result is written to a temporary file.
+     * Blank lines are preserved so line numbers match the original file. The
+     * result is written to a temporary file.
      * @param filePath
      * @return The path to the temporary preprocessed file.
      * @throws IOException If the file cannot be read or written.
@@ -93,9 +94,7 @@ public class FileComparatorSystem {
 
         for (String line : lines) {
             String processedLine = line.toLowerCase(Locale.ROOT).replaceAll("\\s+", "");
-            if (!processedLine.isEmpty()) {
-                processedLines.add(processedLine);
-            }
+            processedLines.add(processedLine);
         }
 
         Path tempFile = Files.createTempFile("diff-preprocessed-", ".tmp");
