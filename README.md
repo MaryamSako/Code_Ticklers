@@ -1,6 +1,29 @@
 # Code_Ticklers
 COMP 3110 Project
 
-IMPORTANT: If you are running this application on a Windows system, you will need to install the DiffUtils package from the
-GnuWin32 project and set the PATH in system environment variables to "C:\Program Files (x86)\GnuWin32\bin". You can install
-DiffUtils from the command line by running "winget install -e --id GnuWin32.DiffUtils".
+## Requirements
+
+The program compares files with the Unix `diff` command.
+
+- **Linux / macOS:** `diff` is already installed.
+- **Windows:** install GNU DiffUtils:
+
+  ```
+  winget install -e --id GnuWin32.DiffUtils
+  ```
+
+The program looks for `diff` on your PATH, then in the default GnuWin32 and
+Git install folders on Windows. If it is installed somewhere else, add that
+folder to your PATH (do not replace the existing PATH) and reopen your terminal.
+
+To verify it works, run `diff.exe --version` from `cmd`. In PowerShell, `diff`
+is an alias for `Compare-Object`, so use `diff.exe` instead.
+
+## Build and run
+
+```
+javac *.java
+java SourceControlSystem <oldFile> <newFile>
+```
+
+Example: `java SourceControlSystem old.txt new.txt`

@@ -43,7 +43,7 @@ public class FileComparatorSystem {
         String newFilePath = newFileObject.getAbsolutePath();
 
         // Setup for running the Unix diff command
-        ProcessBuilder processBuilder = new ProcessBuilder("diff", "-u", oldFilePath, newFilePath);
+        ProcessBuilder processBuilder = new ProcessBuilder(findDiffCommand(), "-u", oldFilePath, newFilePath);
 
         try {
             // Runs the command and returns the result as a string
@@ -51,10 +51,63 @@ public class FileComparatorSystem {
             InputStream inputStream = process.getInputStream();
             InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
             BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
-            return bufferedReader.readAllAsString();
+            StringBuilder result = new StringBuilder();
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                result.append(line).append('\n');
+            }
+            return result.toString();
         } catch (IOException e) {
             e.printStackTrace();
             return "";
         }
+    }
+
+    /**
+     * Finds the diff executable. The PATH is checked first, then the
+     * default Windows install locations for DiffUtils and Git.
+     * @return The path to diff, or "diff" if no location was found.
+     */
+    private String findDiffCommand() {
+        boolean isWindows = System.getProperty("os.name", "").toLowerCase().contains("win");
+        String executableName = isWindows ? "diff.exe" : "diff";
+
+        // Check the PATH first.
+        String path = System.getenv("PATH");
+        if (path != null) {
+            for (String directory : path.split(File.pathSeparator)) {
+                if (directory.isEmpty()) {
+                    continue;
+                }
+                File candidate = new File(directory, executableName);
+                if (candidate.isFile()) {
+                    return candidate.getAbsolutePath();
+                }
+            }
+        }
+
+        // Check the default Windows install locations.
+        if (isWindows) {
+            String[] fallbackPaths = {
+                "C:\\Program Files (x86)\\GnuWin32\\bin\\diff.exe",
+                "C:\\Program Files\\GnuWin32\\bin\\diff.exe",
+                "C:\\Program Files\\Git\\usr\\bin\\diff.exe"
+            };
+            for (String candidate : fallbackPaths) {
+                if (new File(candidate).isFile()) {
+                    return candidate;
+                }
+            }
+
+            String localAppData = System.getenv("LOCALAPPDATA");
+            if (localAppData != null) {
+                File candidate = new File(localAppData, "Programs\\Git\\usr\\bin\\diff.exe");
+                if (candidate.isFile()) {
+                    return candidate.getAbsolutePath();
+                }
+            }
+        }
+
+        return "diff";
     }
 }

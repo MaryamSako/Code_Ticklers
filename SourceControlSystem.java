@@ -8,9 +8,8 @@ public class SourceControlSystem {
     // User inputs the names of two files to compare
     // from the command line.
     Scanner scanner = new Scanner(System.in);
-    System.out.printf("Please enter two file paths to compare: ");
-    String oldFile = scanner.next();
-    String newFile = scanner.next();
+    String oldFile = args[0];
+    String newFile = args[1];
 
     // Checks if the file paths are valid.
     boolean oldFileExists = fileComparatorSystem.checkIfFileExists(oldFile);
