@@ -3,6 +3,12 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
 public class FileComparatorSystem {
     /**
@@ -42,10 +48,18 @@ public class FileComparatorSystem {
         String oldFilePath = oldFileObject.getAbsolutePath();
         String newFilePath = newFileObject.getAbsolutePath();
 
-        // Setup for running the Unix diff command
-        ProcessBuilder processBuilder = new ProcessBuilder(findDiffCommand(), "-u", oldFilePath, newFilePath);
+        Path oldTempFile = null;
+        Path newTempFile = null;
 
         try {
+            oldTempFile = preprocessFile(oldFilePath);
+            newTempFile = preprocessFile(newFilePath);
+
+            // Setup for running the Unix diff command
+            ProcessBuilder processBuilder = new ProcessBuilder(findDiffCommand(), "-u",
+                    "--label", oldFilePath, "--label", newFilePath,
+                    oldTempFile.toString(), newTempFile.toString());
+
             // Runs the command and returns the result as a string
             Process process = processBuilder.start();
             InputStream inputStream = process.getInputStream();
@@ -60,6 +74,48 @@ public class FileComparatorSystem {
         } catch (IOException e) {
             e.printStackTrace();
             return "";
+        } finally {
+            deleteTempFile(oldTempFile);
+            deleteTempFile(newTempFile);
+        }
+    }
+
+    /**
+     * Preprocesses a file by lowercasing each line and removing all whitespace.
+     * Blank lines are dropped. The result is written to a temporary file.
+     * @param filePath
+     * @return The path to the temporary preprocessed file.
+     * @throws IOException If the file cannot be read or written.
+     */
+    private Path preprocessFile(String filePath) throws IOException {
+        List<String> lines = Files.readAllLines(new File(filePath).toPath(), StandardCharsets.UTF_8);
+        List<String> processedLines = new ArrayList<>();
+
+        for (String line : lines) {
+            String processedLine = line.toLowerCase(Locale.ROOT).replaceAll("\\s+", "");
+            if (!processedLine.isEmpty()) {
+                processedLines.add(processedLine);
+            }
+        }
+
+        Path tempFile = Files.createTempFile("diff-preprocessed-", ".tmp");
+        Files.write(tempFile, processedLines, StandardCharsets.UTF_8);
+        return tempFile;
+    }
+
+    /**
+     * Deletes a temporary file if it exists, ignoring any errors.
+     * @param tempFile
+     */
+    private void deleteTempFile(Path tempFile) {
+        if (tempFile == null) {
+            return;
+        }
+
+        try {
+            Files.deleteIfExists(tempFile);
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
