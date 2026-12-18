@@ -1,0 +1,73 @@
+<--Source: Lyrics/romanized text retrieved from Genius (genius.com) for PSY - "Gangnam Style"-->
+
+
+<TEST NAME="Test1_Song_Lyrics" FILE="Song_Lyrics_1.txt">
+
+ <VERSION NUMBER="1" CHECKED="TRUE">
+
+   <LOCATION ORIG="1" NEW="1" />
+   <LOCATION ORIG="3" NEW="3" />
+   <LOCATION ORIG="7" NEW="7" />
+   <LOCATION ORIG="8" NEW="8" />
+   <LOCATION ORIG="13" NEW="13" />
+   <LOCATION ORIG="20" NEW="20" />
+   <LOCATION ORIG="27" NEW="27" />
+   <LOCATION ORIG="30" NEW="30" />
+   <LOCATION ORIG="33" NEW="33" />
+   <LOCATION ORIG="35" NEW="35" />
+   <LOCATION ORIG="39" NEW="39" />
+   <LOCATION ORIG="43" NEW="43" />
+   <LOCATION ORIG="46" NEW="46" />
+   <LOCATION ORIG="47" NEW="47" />
+   <LOCATION ORIG="49" NEW="49" />
+   <LOCATION ORIG="50" NEW="50" />
+   <LOCATION ORIG="52" NEW="52" />
+   <LOCATION ORIG="57" NEW="57" />
+   <LOCATION ORIG="59" NEW="59" />
+   <LOCATION ORIG="60" NEW="60" />
+   <LOCATION ORIG="61" NEW="61" />
+   <LOCATION ORIG="63" NEW="63" />
+   <LOCATION ORIG="65" NEW="65" />
+   <LOCATION ORIG="67" NEW="67" />
+   <LOCATION ORIG="72" NEW="72" />
+   <LOCATION ORIG="77" NEW="77" />
+   <LOCATION ORIG="79" NEW="79" />
+   <LOCATION ORIG="84" NEW="84" />
+   <LOCATION ORIG="86" NEW="86" />
+
+ </VERSION>
+
+ <VERSION NUMBER="2" CHECKED="TRUE">
+
+   <LOCATION ORIG="1" NEW="1" />
+   <LOCATION ORIG="3" NEW="5" />
+   <LOCATION ORIG="7" NEW="9" />
+   <LOCATION ORIG="8" NEW="10" />
+   <LOCATION ORIG="13" NEW="15" />
+   <LOCATION ORIG="20" NEW="22" />
+   <LOCATION ORIG="27" NEW="29" />
+   <LOCATION ORIG="30" NEW="32" />
+   <LOCATION ORIG="33" NEW="35" />
+   <LOCATION ORIG="35" NEW="37" />
+   <LOCATION ORIG="39" NEW="41" />
+   <LOCATION ORIG="43" NEW="45" />
+   <LOCATION ORIG="46" NEW="-1" />
+   <LOCATION ORIG="47" NEW="-1" />
+   <LOCATION ORIG="49" NEW="-1" />
+   <LOCATION ORIG="50" NEW="-1" />
+   <LOCATION ORIG="52" NEW="48" />
+   <LOCATION ORIG="57" NEW="53" />
+   <LOCATION ORIG="59" NEW="55" />
+   <LOCATION ORIG="60" NEW="56" />
+   <LOCATION ORIG="61" NEW="57" />
+   <LOCATION ORIG="63" NEW="59" />
+   <LOCATION ORIG="65" NEW="61" />
+   <LOCATION ORIG="67" NEW="63" />
+   <LOCATION ORIG="72" NEW="67" />
+   <LOCATION ORIG="77" NEW="72" />
+   <LOCATION ORIG="79" NEW="74" />
+   <LOCATION ORIG="84" NEW="80" />
+   <LOCATION ORIG="86" NEW="82" />
+
+ </VERSION>
+</TEST>
