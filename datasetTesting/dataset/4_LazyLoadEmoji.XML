@@ -1,0 +1,93 @@
+<!--This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <http://unlicense.org>-->
+
+<TEST NAME="Test2_LazyLoadEmoji" FILE="LazyLoadEmoji_1.java">
+
+ <VERSION NUMBER="1" CHECKED="TRUE">
+
+   <LOCATION ORIG="3" NEW="3" />
+   <LOCATION ORIG="7" NEW="7" />
+   <LOCATION ORIG="11" NEW="11" />
+   <LOCATION ORIG="19" NEW="19" />
+   <LOCATION ORIG="26" NEW="26" />
+   <LOCATION ORIG="32" NEW="32" />
+   <LOCATION ORIG="36" NEW="36" />
+   <LOCATION ORIG="50" NEW="50" />
+   <LOCATION ORIG="54" NEW="54" />
+   <LOCATION ORIG="59" NEW="59" />
+   <LOCATION ORIG="64" NEW="64" />
+   <LOCATION ORIG="72" NEW="72" />
+   <LOCATION ORIG="76" NEW="76" />
+   <LOCATION ORIG="78" NEW="78" />
+   <LOCATION ORIG="81" NEW="81" />
+   <LOCATION ORIG="84" NEW="84" />
+   <LOCATION ORIG="85" NEW="85" />
+   <LOCATION ORIG="93" NEW="93" />
+   <LOCATION ORIG="100" NEW="100" />
+   <LOCATION ORIG="102" NEW="102" />
+   <LOCATION ORIG="113" NEW="113" />
+   <LOCATION ORIG="115" NEW="115" />
+   <LOCATION ORIG="116" NEW="116" />
+   <LOCATION ORIG="119" NEW="119" />
+   <LOCATION ORIG="122" NEW="122" />
+   <LOCATION ORIG="142" NEW="142" />
+   <LOCATION ORIG="172" NEW="172" />
+   <LOCATION ORIG="191" NEW="191" />
+
+ </VERSION>
+
+ <VERSION NUMBER="2" CHECKED="TRUE">
+
+   <LOCATION ORIG="3" NEW="5" />
+   <LOCATION ORIG="7" NEW="10" />
+   <LOCATION ORIG="11" NEW="16" />
+   <LOCATION ORIG="19" NEW="27" />
+   <LOCATION ORIG="26" NEW="39" />
+   <LOCATION ORIG="32" NEW="50" />
+   <LOCATION ORIG="36" NEW="56" />
+   <LOCATION ORIG="50" NEW="70" />
+   <LOCATION ORIG="54" NEW="79" />
+   <LOCATION ORIG="59" NEW="99" />
+   <LOCATION ORIG="64" NEW="105" />
+   <LOCATION ORIG="72" NEW="119" />
+   <LOCATION ORIG="76" NEW="134" />
+   <LOCATION ORIG="78" NEW="-1" />
+   <LOCATION ORIG="81" NEW="-1" />
+   <LOCATION ORIG="84" NEW="-1" />
+   <LOCATION ORIG="85" NEW="136" />
+   <LOCATION ORIG="93" NEW="144" />
+   <LOCATION ORIG="100" NEW="-1" />
+   <LOCATION ORIG="102" NEW="159" />
+   <LOCATION ORIG="113" NEW="152" />
+   <LOCATION ORIG="115" NEW="154" />
+   <LOCATION ORIG="116" NEW="155" />
+   <LOCATION ORIG="119" NEW="188" />
+   <LOCATION ORIG="122" NEW="191" />
+   <LOCATION ORIG="142" NEW="211" />
+   <LOCATION ORIG="172" NEW="241" />
+   <LOCATION ORIG="191" NEW="303" />
+
+ </VERSION>
+</TEST>
