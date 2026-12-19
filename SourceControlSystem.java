@@ -1,7 +1,8 @@
+import java.io.IOException;
 import java.util.Scanner;
 
 public class SourceControlSystem {
-  public static void main(String[] args) {
+  public static void main(String[] args) throws IOException {
 
     FileComparatorSystem fileComparatorSystem = new FileComparatorSystem();
 
@@ -30,5 +31,9 @@ public class SourceControlSystem {
 
     String unixDiff = fileComparatorSystem.getUnixDiff(oldFile, newFile);
     System.out.println(unixDiff);
+
+    // Run line tracking after diff (uses Unix diff regions + Levenshtein matching).
+    LineTracker.writeXml(oldFile, newFile, "line-mapping.xml",
+        "TEST1", new java.io.File(oldFile).getName());
   }
 }
