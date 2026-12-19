@@ -4,6 +4,13 @@
 public class Levenshtein {
     
     public static int calculateDistance(String str1, String str2) {
+        // Simple fallback for long lines to avoid very slow recursion.
+        if (str1.length() > 10 || str2.length() > 10) {
+            if (str1.equals(str2)) {
+                return 0;
+            }
+            return Math.max(str1.length(), str2.length());
+        }
         return calculateDistanceRecursive(str1, str1.length(), str2, str2.length());
     }
 

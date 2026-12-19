@@ -8,7 +8,6 @@ public class SourceControlSystem {
 
     // User inputs the names of two files to compare
     // from the command line.
-    Scanner scanner = new Scanner(System.in);
     String oldFile = args[0];
     String newFile = args[1];
 
@@ -18,16 +17,18 @@ public class SourceControlSystem {
 
     // Continuously prompts the user to enter valid file paths
     // until they do.
-    while (!oldFileExists || !newFileExists) {
-      System.out.printf("At least one of the entered file paths is invalid. Please try again: ");
-      oldFile = scanner.next();
-      newFile = scanner.next();
+    if (!oldFileExists || !newFileExists) {
+      Scanner scanner = new Scanner(System.in);
+      while (!oldFileExists || !newFileExists) {
+        System.out.printf("At least one of the entered file paths is invalid. Please try again: ");
+        oldFile = scanner.next();
+        newFile = scanner.next();
 
-      oldFileExists = fileComparatorSystem.checkIfFileExists(oldFile);
-      newFileExists = fileComparatorSystem.checkIfFileExists(newFile);
+        oldFileExists = fileComparatorSystem.checkIfFileExists(oldFile);
+        newFileExists = fileComparatorSystem.checkIfFileExists(newFile);
+      }
+      // Do not close Scanner(System.in) to avoid closing System.in.
     }
-
-    scanner.close();
 
     String unixDiff = fileComparatorSystem.getUnixDiff(oldFile, newFile);
     System.out.println(unixDiff);
