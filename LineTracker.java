@@ -83,18 +83,20 @@ public class LineTracker {
         int newLine = 1;
         List<Integer> deleted = new ArrayList<Integer>();
         List<Integer> added = new ArrayList<Integer>();
+        List<Integer> unmatchedDeleted = new ArrayList<Integer>();
+        List<Integer> unmatchedAdded = new ArrayList<Integer>();
 
         String[] lines = diff.split("\\R");
         for (String line : lines) {
             if (line.startsWith("@@")) {
-                flushBlock(deleted, added, oldLines, newLines, mapping);
+                flushBlock(deleted, added, oldLines, newLines, mapping, unmatchedDeleted, unmatchedAdded);
                 int[] positions = parseHunkHeader(line);
                 oldLine = positions[0];
                 newLine = positions[1];
             } else if (line.startsWith("---") || line.startsWith("+++")) {
                 continue;
             } else if (line.startsWith(" ")) {
-                flushBlock(deleted, added, oldLines, newLines, mapping);
+                flushBlock(deleted, added, oldLines, newLines, mapping, unmatchedDeleted, unmatchedAdded);
                 if (oldLine - 1 < mapping.length) {
                     mapping[oldLine - 1] = newLine;
                 }
@@ -110,16 +112,21 @@ public class LineTracker {
                 continue;
             }
         }
-        flushBlock(deleted, added, oldLines, newLines, mapping);
+        flushBlock(deleted, added, oldLines, newLines, mapping, unmatchedDeleted, unmatchedAdded);
+
+        // Second pass: match remaining lines across hunks (handles moved lines).
+        matchLines(unmatchedDeleted, unmatchedAdded, oldLines, newLines, mapping);
 
         return mapping;
     }
 
     /**
      * Matches deleted and added lines in a diff block using Levenshtein distance.
+     * Unmatched lines are kept for a global pass (to handle moves).
      */
     private static void flushBlock(List<Integer> deleted, List<Integer> added,
-            List<String> oldLines, List<String> newLines, int[] mapping) {
+            List<String> oldLines, List<String> newLines, int[] mapping,
+            List<Integer> unmatchedDeleted, List<Integer> unmatchedAdded) {
         if (deleted.isEmpty() && added.isEmpty()) {
             return;
         }
@@ -156,12 +163,61 @@ public class LineTracker {
                 mapping[oldIndex] = added.get(bestAddedPos).intValue();
                 usedAdded[bestAddedPos] = true;
             } else {
-                mapping[oldIndex] = -1;
+                unmatchedDeleted.add(deleted.get(i));
+            }
+        }
+
+        for (int j = 0; j < added.size(); j++) {
+            if (!usedAdded[j]) {
+                unmatchedAdded.add(added.get(j));
             }
         }
 
         deleted.clear();
         added.clear();
+    }
+
+    /**
+     * Matches remaining unmatched lines across the whole file (for moved lines).
+     */
+    private static void matchLines(List<Integer> deleted, List<Integer> added,
+            List<String> oldLines, List<String> newLines, int[] mapping) {
+        if (deleted.isEmpty() || added.isEmpty()) {
+            return;
+        }
+
+        boolean[] usedAdded = new boolean[added.size()];
+        for (int i = 0; i < deleted.size(); i++) {
+            int oldIndex = deleted.get(i).intValue() - 1;
+            if (oldIndex < 0 || oldIndex >= oldLines.size() || mapping[oldIndex] != -1) {
+                continue;
+            }
+
+            int bestAddedPos = -1;
+            int bestDistance = Integer.MAX_VALUE;
+            String normalizedOld = normalizeLine(oldLines.get(oldIndex));
+
+            for (int j = 0; j < added.size(); j++) {
+                if (usedAdded[j]) {
+                    continue;
+                }
+                int newIndex = added.get(j).intValue() - 1;
+                if (newIndex < 0 || newIndex >= newLines.size()) {
+                    continue;
+                }
+                String normalizedNew = normalizeLine(newLines.get(newIndex));
+                int distance = Levenshtein.calculateDistance(normalizedOld, normalizedNew);
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestAddedPos = j;
+                }
+            }
+
+            if (bestAddedPos >= 0) {
+                mapping[oldIndex] = added.get(bestAddedPos).intValue();
+                usedAdded[bestAddedPos] = true;
+            }
+        }
     }
 
     private static String normalizeLine(String line) {
