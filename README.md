@@ -3,7 +3,7 @@ COMP 3110 Project
 
 ## Requirements
 
-The program compares files with the Unix `diff` command.
+The program compares files with the Unix `diff` command which is based on Myers Diff as well as Levenshtein algorithm, both explained in Ifa's document.
 
 - **Linux / macOS:** `diff` is already installed.
 - **Windows:** install GNU DiffUtils:
