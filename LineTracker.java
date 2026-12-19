@@ -28,6 +28,20 @@ public class LineTracker {
     }
 
     /**
+     * Displays old-to-new line mapping on the screen.
+     */
+    public static void displayLineMapping(String oldFile, String newFile) throws IOException {
+        List<String> oldLines = Files.readAllLines(new File(oldFile).toPath(), StandardCharsets.UTF_8);
+        List<String> newLines = Files.readAllLines(new File(newFile).toPath(), StandardCharsets.UTF_8);
+        int[] mapping = computeMapping(oldFile, newFile, oldLines, newLines);
+
+        System.out.println("Old file line\tNew file line");
+        for (int i = 1; i <= oldLines.size(); i++) {
+            System.out.println(i + "\t" + mapping[i - 1]);
+        }
+    }
+
+    /**
      * Writes line-tracking XML. Unix diff identifies changed regions, then
      * recursive Levenshtein distance is used to match removed/added lines.
      */

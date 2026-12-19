@@ -41,10 +41,4 @@ public class Levenshtein {
         return 1 + Math.min(Math.min(insertionCost, deletionCost), substitutionCost);
     }
 
-    public static void main(String[] args) {
-        String str1 = "Java";
-        String str2 = "JavaScript";
-        int distance = calculateDistance(str1, str2);
-        System.out.println("Levenshtein distance between \"" + str1 + "\" and \"" + str2 + "\" is: " + distance);
-    }
 }

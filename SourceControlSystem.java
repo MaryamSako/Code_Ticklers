@@ -34,6 +34,7 @@ public class SourceControlSystem {
     System.out.println(unixDiff);
 
     // Run line tracking after diff (uses Unix diff regions + Levenshtein matching).
+    LineTracker.displayLineMapping(oldFile, newFile);
     LineTracker.writeXml(oldFile, newFile, "line-mapping.xml",
         "TEST1", new java.io.File(oldFile).getName());
   }
