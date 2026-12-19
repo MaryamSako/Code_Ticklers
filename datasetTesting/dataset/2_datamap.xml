@@ -1,0 +1,89 @@
+<!--MIT License
+
+Copyright (c) 2021 acm-clan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+
+<TEST NAME="Test3_datamap" FILE="datamap_1.py">
+
+ <VERSION NUMBER="1" CHECKED="TRUE">
+
+   <LOCATION ORIG="2" NEW="2" />
+   <LOCATION ORIG="3" NEW="3" />
+   <LOCATION ORIG="5" NEW="5" />
+   <LOCATION ORIG="7" NEW="7" />
+   <LOCATION ORIG="14" NEW="14" />
+   <LOCATION ORIG="20" NEW="20" />
+   <LOCATION ORIG="25" NEW="25" />
+   <LOCATION ORIG="27" NEW="27" />
+   <LOCATION ORIG="29" NEW="29" />
+   <LOCATION ORIG="34" NEW="34" />
+   <LOCATION ORIG="40" NEW="40" />
+   <LOCATION ORIG="45" NEW="45" />
+   <LOCATION ORIG="51" NEW="51" />
+   <LOCATION ORIG="52" NEW="52" />
+   <LOCATION ORIG="54" NEW="54" />
+   <LOCATION ORIG="58" NEW="58" />
+   <LOCATION ORIG="61" NEW="61" />
+   <LOCATION ORIG="65" NEW="65" />
+   <LOCATION ORIG="69" NEW="69" />
+   <LOCATION ORIG="72" NEW="72" />
+   <LOCATION ORIG="76" NEW="76" />
+   <LOCATION ORIG="77" NEW="77" />
+   <LOCATION ORIG="79" NEW="79" />
+   <LOCATION ORIG="83" NEW="83" />
+   <LOCATION ORIG="105" NEW="105" />
+   <LOCATION ORIG="118" NEW="118" />
+   <LOCATION ORIG="123" NEW="123" />
+
+ </VERSION>
+
+ <VERSION NUMBER="2" CHECKED="TRUE">
+
+   <LOCATION ORIG="2" NEW="6" />
+   <LOCATION ORIG="3" NEW="7" />
+   <LOCATION ORIG="5" NEW="9" />
+   <LOCATION ORIG="7" NEW="11" />
+   <LOCATION ORIG="14" NEW="18" />
+   <LOCATION ORIG="20" NEW="24" />
+   <LOCATION ORIG="25" NEW="30" />
+   <LOCATION ORIG="27" NEW="41" />
+   <LOCATION ORIG="29" NEW="44" />
+   <LOCATION ORIG="34" NEW="49" />
+   <LOCATION ORIG="40" NEW="55" />
+   <LOCATION ORIG="45" NEW="60" />
+   <LOCATION ORIG="51" NEW="66" />
+   <LOCATION ORIG="52" NEW="67" />
+   <LOCATION ORIG="54" NEW="69" />
+   <LOCATION ORIG="58" NEW="73" />
+   <LOCATION ORIG="61" NEW="76" />
+   <LOCATION ORIG="65" NEW="79" />
+   <LOCATION ORIG="69" NEW="83" />
+   <LOCATION ORIG="72" NEW="86" />
+   <LOCATION ORIG="76" NEW="-1" />
+   <LOCATION ORIG="77" NEW="90" />
+   <LOCATION ORIG="79" NEW="93" />
+   <LOCATION ORIG="83" NEW="98" />
+   <LOCATION ORIG="105" NEW="120" />
+   <LOCATION ORIG="118" NEW="133" />
+   <LOCATION ORIG="123" NEW="138" />
+
+ </VERSION>
+</TEST>

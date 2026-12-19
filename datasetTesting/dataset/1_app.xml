@@ -1,0 +1,76 @@
+<!-- Source: two revisions of a HuggingFace app.py (see the license header in app_1.py and app_2.py).
+     SPDX-License-Identifier: Apache-2.0, Copyright 2022 The HuggingFace Authors.
+     See app_lisence.txt for the full license text. -->
+
+<TEST NAME="Test5_app" FILE="app_1.py">
+
+ <VERSION NUMBER="1" CHECKED="TRUE">
+
+   <LOCATION ORIG="1" NEW="1" />
+   <LOCATION ORIG="4" NEW="4" />
+   <LOCATION ORIG="5" NEW="5" />
+   <LOCATION ORIG="9" NEW="9" />
+   <LOCATION ORIG="10" NEW="10" />
+   <LOCATION ORIG="14" NEW="14" />
+   <LOCATION ORIG="15" NEW="15" />
+   <LOCATION ORIG="22" NEW="22" />
+   <LOCATION ORIG="24" NEW="24" />
+   <LOCATION ORIG="27" NEW="27" />
+   <LOCATION ORIG="33" NEW="33" />
+   <LOCATION ORIG="58" NEW="58" />
+   <LOCATION ORIG="66" NEW="66" />
+   <LOCATION ORIG="67" NEW="67" />
+   <LOCATION ORIG="72" NEW="72" />
+   <LOCATION ORIG="76" NEW="76" />
+   <LOCATION ORIG="84" NEW="84" />
+   <LOCATION ORIG="95" NEW="95" />
+   <LOCATION ORIG="96" NEW="96" />
+   <LOCATION ORIG="103" NEW="103" />
+   <LOCATION ORIG="107" NEW="107" />
+   <LOCATION ORIG="108" NEW="108" />
+   <LOCATION ORIG="110" NEW="110" />
+   <LOCATION ORIG="118" NEW="118" />
+   <LOCATION ORIG="121" NEW="121" />
+   <LOCATION ORIG="123" NEW="123" />
+   <LOCATION ORIG="126" NEW="126" />
+   <LOCATION ORIG="128" NEW="128" />
+   <LOCATION ORIG="129" NEW="129" />
+   <LOCATION ORIG="132" NEW="132" />
+
+ </VERSION>
+
+ <VERSION NUMBER="2" CHECKED="TRUE">
+
+   <LOCATION ORIG="1" NEW="1" />
+   <LOCATION ORIG="4" NEW="-1" />
+   <LOCATION ORIG="5" NEW="6" />
+   <LOCATION ORIG="9" NEW="10" />
+   <LOCATION ORIG="10" NEW="12" />
+   <LOCATION ORIG="14" NEW="16" />
+   <LOCATION ORIG="15" NEW="18" />
+   <LOCATION ORIG="22" NEW="25" />
+   <LOCATION ORIG="24" NEW="-1" />
+   <LOCATION ORIG="27" NEW="29" />
+   <LOCATION ORIG="33" NEW="35" />
+   <LOCATION ORIG="58" NEW="60" />
+   <LOCATION ORIG="66" NEW="68" />
+   <LOCATION ORIG="67" NEW="72" />
+   <LOCATION ORIG="72" NEW="77" />
+   <LOCATION ORIG="76" NEW="81" />
+   <LOCATION ORIG="84" NEW="89" />
+   <LOCATION ORIG="95" NEW="100" />
+   <LOCATION ORIG="96" NEW="102" />
+   <LOCATION ORIG="103" NEW="109" />
+   <LOCATION ORIG="107" NEW="113" />
+   <LOCATION ORIG="108" NEW="-1" />
+   <LOCATION ORIG="110" NEW="-1" />
+   <LOCATION ORIG="118" NEW="-1" />
+   <LOCATION ORIG="121" NEW="114" />
+   <LOCATION ORIG="123" NEW="125" />
+   <LOCATION ORIG="126" NEW="128" />
+   <LOCATION ORIG="128" NEW="130" />
+   <LOCATION ORIG="129" NEW="131" />
+   <LOCATION ORIG="132" NEW="-1" />
+
+ </VERSION>
+</TEST>
